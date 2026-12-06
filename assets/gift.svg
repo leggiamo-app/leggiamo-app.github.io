@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Pacchetto regalo">
+  <!-- An original gift box: red box, gold ribbon and bow, two sparkles. -->
+  <ellipse cx="60" cy="108" rx="40" ry="5" fill="#342654" opacity="0.08"/>
+  <rect x="20" y="52" width="80" height="54" rx="8" fill="#DB405C"/>
+  <rect x="14" y="40" width="92" height="20" rx="7" fill="#E9566F"/>
+  <rect x="52" y="40" width="16" height="66" fill="#F4B740"/>
+  <rect x="14" y="40" width="92" height="20" rx="7" fill="none"/>
+  <rect x="20" y="60" width="80" height="5" fill="#B82945" opacity="0.35"/>
+  <path d="M60 40 C46 18 22 22 30 36 C35 44 50 42 60 40 Z" fill="#F4B740"/>
+  <path d="M60 40 C74 18 98 22 90 36 C85 44 70 42 60 40 Z" fill="#F4B740"/>
+  <path d="M60 40 C50 30 38 28 36 33 C35 37 48 40 60 40 Z" fill="#D99A1E" opacity="0.5"/>
+  <path d="M60 40 C70 30 82 28 84 33 C85 37 72 40 60 40 Z" fill="#D99A1E" opacity="0.5"/>
+  <circle cx="60" cy="40" r="7" fill="#E2A324"/>
+  <path d="M100 14 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#F4B740"/>
+  <path d="M14 22 l2 4.5 4.5 2 -4.5 2 -2 4.5 -2 -4.5 -4.5 -2 4.5 -2z" fill="#7A4DC9" opacity="0.55"/>
+</svg>

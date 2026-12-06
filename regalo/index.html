@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcf9f2">
+  <meta name="robots" content="noindex">
+  <!-- The code travels after the #, which browsers never send to any server. No analytics on this page. -->
+  <meta name="referrer" content="no-referrer">
+  <title>Il tuo regalo · LeggiAmo</title>
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/app-icon.png">
+  <link rel="stylesheet" href="../styles.css?v=8">
+  <link rel="stylesheet" href="../assets/regalo.css?v=3">
+</head>
+<body>
+  <header class="site-header wrap">
+    <a class="brand" href="../index.html" aria-label="LeggiAmo, pagina iniziale">
+      <span class="brand-icons" aria-hidden="true"><img src="../assets/app-icon.png" width="42" height="42" alt=""></span>
+      <span>LeggiAmo<span class="brand-dot">.</span></span>
+    </a>
+  </header>
+
+  <main class="gift-page wrap redeem" id="contenuto">
+    <div class="gift-hero">
+      <img src="../assets/gift.svg" alt="">
+      <div>
+        <h1>Hai ricevuto LeggiAmo in regalo!</h1>
+        <p>Tre passi, con mamma o papà. Ci vogliono un paio di minuti.</p>
+      </div>
+    </div>
+
+    <div class="gift-steps">
+      <section class="gift-step" id="choose" aria-labelledby="r0" hidden>
+        <h2 id="r0">Che telefono usate?</h2>
+        <div class="platform-choice" role="radiogroup" aria-labelledby="r0">
+          <label><input type="radio" name="platform" value="ios"><span>iPhone o iPad</span></label>
+          <label><input type="radio" name="platform" value="android"><span>Android</span></label>
+        </div>
+      </section>
+
+      <section class="gift-step" aria-labelledby="r1">
+        <h2 id="r1"><span class="n">1</span> Riscatta la carta regalo</h2>
+        <div id="with-code" hidden>
+          <div class="code-box" id="code-box"></div>
+          <div class="gift-buttons">
+            <a class="gift-button" id="redeem" href="#">Copia il codice e apri lo store</a>
+          </div>
+          <p class="hint" id="copied" style="margin-top:10px"></p>
+        </div>
+        <div id="without-code">
+          <label class="gift-field"><span>Scrivi il codice del biglietto</span>
+            <input id="code" class="code" type="text" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="XXXX XXXX XXXX XXXX">
+          </label>
+          <button class="gift-button" id="use-code" type="button">Continua</button>
+        </div>
+        <p class="hint" id="by-hand" style="margin-top:12px"></p>
+      </section>
+
+      <section class="gift-step" aria-labelledby="r2">
+        <h2 id="r2"><span class="n">2</span> Scarica LeggiAmo</h2>
+        <p data-ios><a href="https://apps.apple.com/app/apple-store/id6830584723?pt=129738862&amp;ct=regalo&amp;mt=8" rel="noopener"><img src="../assets/app-store-it.svg" width="180" height="60" alt="Scarica su App Store"></a></p>
+        <p data-android hidden><a class="gift-button" href="https://play.google.com/store/apps/details?id=app.leggiamo" rel="noopener">Scarica da Google Play</a></p>
+      </section>
+
+      <section class="gift-step" aria-labelledby="r3">
+        <h2 id="r3"><span class="n">3</span> Apri LeggiAmo e sbloccalo</h2>
+        <p>Nel menu iniziale tocca <strong>«Sblocca LeggiAmo»</strong> e conferma: il credito della carta regalo paga lo sblocco, per sempre.</p>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+      const STORES = {
+        ios: {
+          redeem: (c) => "https://apps.apple.com/redeem?code=" + encodeURIComponent(c),
+          button: "Copia il codice e apri l’App Store",
+          paste: "Nell’App Store tocca «Inserisci il codice manualmente» e incolla il codice, se non è già scritto.",
+          byHand: "Oppure a mano: App Store › la tua foto in alto › «Riscatta carta regalo o codice».",
+        },
+        android: {
+          redeem: (c) => "https://play.google.com/redeem?code=" + encodeURIComponent(c),
+          button: "Copia il codice e apri Google Play",
+          paste: "In Google Play incolla il codice, se non è già scritto, e tocca «Riscatta».",
+          byHand: "Oppure a mano: Play Store › la tua foto in alto › «Pagamenti e abbonamenti» › «Riscatta codice».",
+        },
+      };
+      const $ = (id) => document.getElementById(id);
+      const clean = (v) => v.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 20);
+      const pretty = (c) => c.match(/.{1,4}/g).join(" ");
+      let platform = null, code = "";
+
+      // The card's link is #i-CODE (iPhone) or #a-CODE (Android); without a letter, we ask.
+      const hash = decodeURIComponent(location.hash.slice(1));
+      const match = hash.match(/^([ia])(?:-(.*))?$/i);
+      if (match) { platform = match[1].toLowerCase() === "a" ? "android" : "ios"; code = clean(match[2] || ""); }
+      else code = clean(hash);
+      if (!platform) platform = /android/i.test(navigator.userAgent) ? "android" : (/iphone|ipad|macintosh/i.test(navigator.userAgent) ? "ios" : null);
+
+      function render() {
+        $("choose").hidden = Boolean(match);
+        document.querySelectorAll('input[name="platform"]').forEach((r) => { r.checked = r.value === platform; });
+        const store = STORES[platform || "ios"];
+        document.querySelectorAll("[data-ios]").forEach((el) => { el.hidden = platform === "android"; });
+        document.querySelectorAll("[data-android]").forEach((el) => { el.hidden = platform !== "android"; });
+        $("by-hand").textContent = store.byHand;
+        if (code.length >= 8) {
+          $("code-box").textContent = pretty(code);
+          $("redeem").textContent = store.button;
+          $("redeem").href = store.redeem(code);
+          $("copied").textContent = store.paste;
+          $("with-code").hidden = false;
+          $("without-code").hidden = true;
+        }
+      }
+
+      $("redeem").addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(code);
+          $("copied").innerHTML = '<span class="done">Codice copiato ✓</span> ' + STORES[platform || "ios"].paste;
+        } catch (e) { /* the code is on screen anyway */ }
+      });
+      document.querySelectorAll('input[name="platform"]').forEach((r) => r.addEventListener("change", () => { platform = r.value; render(); }));
+      $("code").addEventListener("input", (e) => { const c = clean(e.target.value); e.target.value = c ? pretty(c) : ""; });
+      $("use-code").addEventListener("click", () => { const c = clean($("code").value); if (c.length >= 8) { code = c; render(); } });
+      render();
+    })();
+  </script>
+</body>
+</html>

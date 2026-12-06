@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcf9f2">
+  <meta name="description" content="Regala LeggiAmo questo Natale: un biglietto con il compagno di gioco preferito, da stampare o da mandare sul telefono, con una carta regalo App Store per sbloccare l'app.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="canonical" href="https://leggiamo.app/regala/">
+  <meta property="og:title" content="Regala LeggiAmo questo Natale!">
+  <meta property="og:description" content="Un biglietto regalo con l'unicorno o l'esploratore, da stampare o da mandare sul telefono.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:url" content="https://leggiamo.app/regala/">
+  <meta property="og:site_name" content="LeggiAmo">
+  <meta property="og:image" content="https://leggiamo.app/assets/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Regala LeggiAmo questo Natale · LeggiAmo</title>
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/app-icon.png">
+  <link rel="stylesheet" href="../styles.css?v=8">
+  <link rel="stylesheet" href="../assets/regalo.css?v=4">
+  <script src="../assets/regalo-card.js?v=4" defer></script>
+  <script src="../assets/regala.js?v=2" defer></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3c0274c1bb6d4836b54bc27b22f14071"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+  <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+  <header class="site-header wrap">
+    <a class="brand" href="../index.html" aria-label="LeggiAmo, pagina iniziale">
+      <span class="brand-icons" aria-hidden="true"><img src="../assets/app-icon.png" width="42" height="42" alt=""></span>
+      <span>LeggiAmo<span class="brand-dot">.</span></span>
+    </a>
+    <nav aria-label="Navigazione principale"><a href="../index.html">L’app</a><a href="../supporto.html">Assistenza</a></nav>
+    <details class="nav-menu">
+      <summary aria-label="Menu"><span class="burger" aria-hidden="true"></span></summary>
+      <nav aria-label="Menu">
+        <a href="../index.html">L’app</a>
+        <a href="./" aria-current="page">Regala LeggiAmo</a>
+        <a href="../supporto.html">Assistenza</a>
+      </nav>
+    </details>
+  </header>
+
+  <main class="gift-page wrap" id="contenuto">
+    <div class="gift-hero">
+      <img src="../assets/gift.svg" alt="">
+      <div>
+        <h1>Regala LeggiAmo<br>questo Natale!</h1>
+        <p>Un biglietto con il compagno di gioco che preferite, da stampare o da mandare sul telefono. Dentro c’è una carta regalo App Store che sblocca LeggiAmo per sempre.</p>
+      </div>
+    </div>
+
+    <div class="gift-layout">
+      <div class="gift-steps">
+        <section class="gift-step" aria-labelledby="s0">
+          <h2 id="s0"><span class="n">1</span> Che telefono ha chi riceve il regalo?</h2>
+          <div class="platform-choice" role="radiogroup" aria-labelledby="s0">
+            <label><input type="radio" name="platform" value="ios" checked><span>iPhone o iPad</span></label>
+            <label class="soon"><input type="radio" name="platform" value="android" disabled><span>Android <small>(a breve)</small></span></label>
+          </div>
+          <p class="hint">Il biglietto avrà solo le istruzioni per quel telefono. Se non lo sapete, chiedete a mamma o papà.</p>
+        </section>
+
+        <section class="gift-step" aria-labelledby="s1">
+          <h2 id="s1"><span class="n">2</span> Comprate una carta regalo <span data-ios>App Store</span><span data-android hidden>Google Play</span></h2>
+          <p>Da almeno <strong>10 €</strong>: lo sblocco di LeggiAmo costa 9,99 €.</p>
+          <div data-ios>
+            <p>Su apple.com sceglietela «via email» e mandatela a voi stessi: il codice arriva in pochi minuti. Va bene anche una carta comprata in negozio.</p>
+            <p><a class="gift-button secondary" href="https://www.apple.com/it/shop/gift-cards" rel="noopener" target="_blank">Compra su apple.com <span aria-hidden="true">↗</span></a></p>
+          </div>
+          <div data-android hidden>
+            <p>La trovate online come codice digitale, che arriva via email, oppure in tabaccheria, al supermercato o nei negozi di elettronica.</p>
+          </div>
+          <p class="hint">La carta va usata in Italia, dove è stata comprata.</p>
+        </section>
+
+        <section class="gift-step" aria-labelledby="s2">
+          <h2 id="s2"><span class="n">3</span> Scegliete il compagno</h2>
+          <div class="companion-choice" role="radiogroup" aria-labelledby="s2">
+            <label class="unicorn"><input type="radio" name="companion" value="unicorn" checked><img src="../assets/unicorn-1.webp" alt="">Unicorno</label>
+            <label class="explorer"><input type="radio" name="companion" value="explorer"><img src="../assets/explorer-1.webp" alt="">Esploratore</label>
+          </div>
+        </section>
+
+        <section class="gift-step" aria-labelledby="s3">
+          <h2 id="s3"><span class="n">4</span> Scrivete il biglietto</h2>
+          <label class="gift-field"><span>Per</span><input id="child" type="text" maxlength="24" placeholder="Sofia" autocomplete="off"></label>
+          <label class="gift-field"><span>Da</span><input id="giver" type="text" maxlength="28" placeholder="nonna Lucia" autocomplete="off"></label>
+          <label class="gift-field"><span>Messaggio <em class="optional">(facoltativo)</em></span>
+            <textarea id="message" rows="3" maxlength="140" placeholder="Buon Natale! Tanti baci e tante parole da leggere insieme."></textarea>
+            <small id="message-count">Se lo lasciate vuoto: «Buon Natale!». Massimo 140 caratteri.</small>
+          </label>
+          <label class="gift-field"><span>Codice della carta regalo</span>
+            <input id="code" class="code" type="text" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="XXXX XXXX XXXX XXXX">
+            <small id="code-hint"></small>
+          </label>
+          <p class="privacy-note"><span aria-hidden="true">🔒</span> Il biglietto si crea qui, sul vostro dispositivo: il codice non viene mandato a noi né salvato da nessuna parte.</p>
+        </section>
+
+        <section class="gift-step" aria-labelledby="s4">
+          <h2 id="s4"><span class="n">5</span> Mandatelo o stampatelo</h2>
+          <div class="gift-buttons">
+            <button id="share" class="gift-button" type="button">Manda sul telefono</button>
+            <button id="print" class="gift-button secondary" type="button">Scarica da stampare (PDF)</button>
+          </div>
+          <p class="hint" style="margin-top:12px">Da stampare su un foglio A4, <strong>solo fronte</strong>, a grandezza reale. Poi due pieghe:</p>
+          <div class="fold-steps" aria-hidden="true">
+            <figure>
+              <svg viewBox="0 0 80 100"><rect x="10" y="5" width="60" height="90" rx="3" fill="#fff" stroke="#c9bfd8"/><rect x="10" y="5" width="60" height="45" rx="3" fill="#efe8fb"/><line x1="6" y1="50" x2="74" y2="50" stroke="#7250a0" stroke-dasharray="3 3"/></svg>
+              Stampate il foglio
+            </figure>
+            <figure>
+              <svg viewBox="0 0 80 100"><rect x="10" y="30" width="60" height="45" rx="3" fill="#fff" stroke="#c9bfd8"/><path d="M40 26 v-14 m-5 5 l5 -5 5 5" stroke="#7250a0" fill="none" stroke-width="2"/><line x1="40" y1="30" x2="40" y2="75" stroke="#7250a0" stroke-dasharray="3 3"/></svg>
+              Piegate a metà in orizzontale, disegni fuori
+            </figure>
+            <figure>
+              <svg viewBox="0 0 80 100"><rect x="22" y="22" width="36" height="52" rx="3" fill="#efe8fb" stroke="#c9bfd8"/><text x="40" y="54" font-size="16" text-anchor="middle">🎁</text></svg>
+              Piegate ancora: la copertina va davanti
+            </figure>
+          </div>
+        </section>
+      </div>
+
+      <aside class="gift-preview" aria-label="Anteprima del biglietto">
+        <div class="tabs" role="tablist">
+          <button type="button" role="tab" aria-selected="true" data-view="digital">Sul telefono</button>
+          <button type="button" role="tab" aria-selected="false" data-view="print">Da stampare</button>
+        </div>
+        <canvas id="preview" width="840" aria-label="Anteprima del biglietto regalo"></canvas>
+        <p class="note" id="preview-note">Così lo riceverà sul telefono.</p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer wrap">
+    <a class="brand" href="../index.html"><span>LeggiAmo<span class="brand-dot">.</span></span></a>
+    <p>Piccole lettere, grandi conquiste.</p>
+    <nav aria-label="Informazioni"><a href="../privacy.html">Privacy</a><a href="../supporto.html">Assistenza</a><a href="mailto:leggiamo.app@gmail.com">Contatti</a><a href="https://instagram.com/leggiamo.app" rel="noopener">Instagram</a></nav>
+    <small>© 2026 LeggiAmo</small>
+  </footer>
+</body>
+</html>

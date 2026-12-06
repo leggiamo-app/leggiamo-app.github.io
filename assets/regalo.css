@@ -1,0 +1,99 @@
+/* «Regala LeggiAmo» and «Il tuo regalo» pages. */
+.gift-page { padding-block: 10px 70px; }
+.gift-hero { display: flex; align-items: center; gap: 22px; margin-bottom: 26px; }
+.gift-hero img { width: 92px; height: 92px; flex: none; }
+.gift-hero h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.1; margin: 0 0 6px; letter-spacing: -0.5px; }
+.gift-hero p { margin: 0; color: var(--muted); max-width: 560px; }
+
+.gift-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 40px; align-items: start; }
+.gift-steps { display: flex; flex-direction: column; gap: 18px; }
+.gift-step { background: #fff; border: 1px solid var(--line); border-radius: 24px; padding: 22px 24px; }
+.gift-step h2 { display: flex; align-items: center; gap: 12px; font-size: 19px; margin: 0 0 10px; }
+.gift-step h2 .n { width: 30px; height: 30px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--purple); color: #fff; font-size: 15px; }
+.gift-step p { margin: 0 0 10px; color: var(--muted); font-size: 15px; }
+.gift-step p:last-child { margin-bottom: 0; }
+.gift-step .hint { font-size: 13px; }
+
+.gift-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px; border: 0; border-radius: 16px; background: var(--purple); color: #fff; font: inherit; font-weight: 800; font-size: 16px; text-decoration: none; cursor: pointer; }
+.gift-button:hover { filter: brightness(1.08); }
+.gift-button.secondary { background: #fff; color: var(--purple); border: 2px solid var(--purple); }
+.gift-button[disabled] { opacity: 0.45; cursor: not-allowed; }
+.gift-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+
+.companion-choice { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.companion-choice label { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 10px 14px; border-radius: 20px; border: 3px solid transparent; cursor: pointer; font-weight: 800; }
+.companion-choice label img { width: 110px; height: 114px; object-fit: contain; }
+.companion-choice .unicorn { background: linear-gradient(#E8DEFC, #FFE6EE); color: #342654; }
+.companion-choice .explorer { background: linear-gradient(#142154, #305CB8); color: #fff; }
+.companion-choice input { position: absolute; opacity: 0; pointer-events: none; }
+.companion-choice label:has(input:checked) { border-color: #F4B740; box-shadow: 0 6px 18px rgba(52, 41, 71, 0.18); }
+.companion-choice label:has(input:focus-visible) { outline: 3px solid var(--purple); outline-offset: 3px; }
+
+.platform-choice { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 10px; }
+.platform-choice label { position: relative; display: grid; place-items: center; min-height: 58px; border-radius: 16px; border: 2px solid var(--line); background: var(--paper); font-weight: 800; font-size: 17px; cursor: pointer; }
+.platform-choice input { position: absolute; opacity: 0; pointer-events: none; }
+.platform-choice label:has(input:checked) { border-color: var(--purple); background: #f3ecff; color: var(--purple); }
+.platform-choice label.soon { opacity: 0.5; cursor: not-allowed; border-style: dashed; }
+.platform-choice label.soon small { font-weight: 600; font-size: 13px; }
+.platform-choice label:has(input:focus-visible) { outline: 3px solid var(--purple); outline-offset: 3px; }
+
+.gift-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+.gift-field:last-child { margin-bottom: 0; }
+.gift-field span { font-weight: 800; font-size: 15px; }
+.gift-field input { font: inherit; font-size: 18px; padding: 12px 14px; border: 2px solid var(--line); border-radius: 14px; background: var(--paper); color: var(--ink); }
+.gift-field textarea { font: inherit; font-size: 17px; line-height: 1.4; padding: 12px 14px; border: 2px solid var(--line); border-radius: 14px; background: var(--paper); color: var(--ink); resize: vertical; min-height: 84px; }
+.gift-field textarea:focus { outline: none; border-color: var(--purple); background: #fff; }
+.gift-field .optional { font-style: normal; font-weight: 600; color: var(--muted); font-size: 13px; }
+.gift-field input:focus { outline: none; border-color: var(--purple); background: #fff; }
+.gift-field input.code { font-family: ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: 1px; text-transform: uppercase; }
+.gift-field small { color: var(--muted); font-size: 13px; }
+.gift-field small.warn { color: var(--coral); }
+
+.gift-preview { position: sticky; top: 20px; display: flex; flex-direction: column; gap: 12px; }
+.gift-preview .tabs { display: flex; gap: 6px; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 5px; }
+.gift-preview .tabs button { flex: 1; border: 0; border-radius: 12px; padding: 9px 6px; font: inherit; font-weight: 800; font-size: 14px; background: transparent; color: var(--muted); cursor: pointer; }
+.gift-preview .tabs button[aria-selected="true"] { background: var(--purple); color: #fff; }
+.gift-preview canvas { width: 100%; height: auto; border-radius: 18px; box-shadow: 0 14px 34px rgba(52, 41, 71, 0.16); background: #fff; }
+.gift-preview .note { font-size: 13px; color: var(--muted); text-align: center; margin: 0; }
+
+.fold-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0 4px; }
+.fold-steps figure { margin: 0; text-align: center; font-size: 13px; color: var(--muted); }
+.fold-steps svg { width: 100%; max-width: 110px; height: auto; display: block; margin: 0 auto 6px; }
+
+.privacy-note { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--muted); background: var(--paper); border-radius: 14px; padding: 10px 12px; margin-top: 12px; }
+
+/* The home page call to action. */
+.gift-banner { display: flex; align-items: center; gap: 22px; padding: 22px 28px; margin-block: 10px 30px; border-radius: 28px; background: linear-gradient(110deg, #fff1f3, #f3ecff); border: 1px solid #f1dbe2; text-decoration: none; color: var(--ink); }
+.gift-banner img { width: 84px; height: 84px; flex: none; transform: rotate(-6deg); transition: transform 0.25s ease; }
+.gift-banner:hover img { transform: rotate(4deg) scale(1.05); }
+.gift-banner strong { display: block; font-size: clamp(20px, 3vw, 26px); line-height: 1.2; }
+.gift-banner span { color: var(--muted); font-size: 15px; }
+.gift-banner .go, .gift-banner .go span { color: #fff; font-size: 16px; }
+.gift-banner .go { margin-left: auto; flex: none; }
+.nav-gift { display: inline-flex; align-items: center; gap: 6px; color: #C2364F; }
+.nav-gift img { width: 22px; height: 22px; }
+
+/* The slim strip at the top of the home page, under the header. */
+.gift-strip { display: flex; align-items: center; gap: 12px; padding: 8px 10px 8px 14px; border-radius: 18px; background: linear-gradient(100deg, #fff1f3, #f3ecff); border: 1px solid #f1dbe2; text-decoration: none; color: var(--ink); font-size: 15px; line-height: 1.3; }
+.gift-strip img { width: 40px; height: 40px; flex: none; transform: rotate(-6deg); transition: transform 0.25s ease; }
+.gift-strip:hover img { transform: rotate(4deg) scale(1.08); }
+.gift-strip strong { font-size: 16px; }
+.gift-strip-sub { color: var(--muted); }
+.gift-strip-go { margin-left: auto; flex: none; padding: 8px 14px; border-radius: 12px; background: var(--purple); color: #fff; font-weight: 800; font-size: 14px; }
+@media (max-width: 700px) {
+  .gift-strip-sub { display: none; }
+  .gift-strip-go { width: 36px; height: 36px; padding: 0; display: grid; place-items: center; border-radius: 50%; font-size: 16px; }
+  .gift-strip-label { display: none; }
+}
+
+/* «Il tuo regalo», for whoever receives it. */
+.redeem { max-width: 560px; margin-inline: auto; }
+.redeem .code-box { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: clamp(20px, 6vw, 28px); font-weight: 800; letter-spacing: 1px; text-align: center; padding: 14px; border-radius: 16px; background: var(--paper); border: 2px dashed var(--line); margin-bottom: 12px; }
+.redeem .done { color: #2f8a57; font-weight: 800; font-size: 14px; }
+
+@media (max-width: 860px) {
+  .gift-layout { grid-template-columns: 1fr; }
+  .gift-preview { position: static; order: -1; max-width: 420px; margin-inline: auto; width: 100%; }
+  .gift-banner { flex-wrap: wrap; padding: 20px; }
+  .gift-banner .go { margin-left: 0; }
+}
