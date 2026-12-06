@@ -386,6 +386,19 @@
     return y + s * 0.8;
   }
 
+  /// «Cos'è LeggiAmo?»: always on the card, whatever the message says.
+  function about(ctx, data, x, y, w, h, s) {
+    ctx.fillStyle = "rgba(255,255,255,0.86)"; roundRect(ctx, x, y, w, h, s * 1.4); ctx.fill();
+    const cx = x + w / 2;
+    text(ctx, "Cos’è LeggiAmo?", cx, y + s * 1.9, s * 1.12, BOX_ACCENT, 800);
+    const name = data.companion === "explorer" ? "il piccolo esploratore" : "l’unicorno magico";
+    const body = `Un gioco per imparare a leggere in italiano, una sillaba alla volta, insieme a mamma o papà. Si parte dalle lettere che il bambino conosce già, con ${name} che cresce a ogni parola letta.`;
+    const fitted = fitLines(ctx, body, w - s * 2.4, s, s * 0.82, 500, 5);
+    const lh = fitted.size * 1.35;
+    const top = y + s * 1.9 + (h - s * 1.9 - fitted.lines.length * lh) / 2 + fitted.size * 0.9;
+    fitted.lines.forEach((line, i) => text(ctx, line, cx, top + i * lh, fitted.size, BOX_INK, 500));
+  }
+
   function wordmark(ctx, icon, cx, baseline, size, color) {
     ctx.font = font(size, 800);
     const iconSize = size * 1.5, gap = size * 0.3, w = iconSize + gap + ctx.measureText("LeggiAmo").width;
@@ -397,7 +410,7 @@
 
   // MARK: Digital: one tall image (420 × 1120 units)
 
-  const DIGITAL = { w: 420, h: 1236 };
+  const DIGITAL = { w: 420, h: 1300 };
 
   async function drawDigital(canvas, data, base) {
     const img = await assets(base, data.companion), theme = THEMES[data.companion];
@@ -412,16 +425,15 @@
     text(ctx, "Un regalo per te,", cx, 122, 30, theme.ink, 800);
     fitText(ctx, `${data.child || "…"}!`, cx, 172, 46, theme.accent, 800, W - 40);
     image(ctx, img.cover, cx, 186, 200);
-    text(ctx, "Un gioco per imparare a leggere,", cx, 410, 15, theme.soft, 600);
-    text(ctx, "una sillaba alla volta", cx, 429, 15, theme.soft, 600);
-    // The message: a fixed area (four lines at most), so nothing below it ever moves.
+    // The message and who sends it: a fixed area (four lines at most), so nothing below ever moves.
     const message = fitLines(ctx, data.message || "Buon Natale!", W - 80, 17, 12, 700, 4);
-    const lineHeight = message.size * 1.3, area = 4 * 17 * 1.3, giverLine = data.giver ? 22 : 0;
-    let my = 458 + (area + giverLine - message.lines.length * lineHeight - giverLine) / 2;
+    const lineHeight = message.size * 1.3, block = message.lines.length * lineHeight + (data.giver ? 25 : 0);
+    const my = 398 + (114 - block) / 2 + message.size * 0.95;
     message.lines.forEach((line, i) => text(ctx, line, cx, my + i * lineHeight, message.size, theme.warm, 700));
     if (data.giver) fitText(ctx, `da ${data.giver} ♥`, cx, my + (message.lines.length - 1) * lineHeight + 25, 17, theme.warm, 800, W - 40);
+    about(ctx, data, 30, 522, W - 60, 98, 11.5);
     // The opening box.
-    const shift = 86;
+    const shift = 150;
     ctx.fillStyle = theme.box; roundRect(ctx, 60, 482 + shift, W - 120, 412, 26); ctx.fill();
     opening(ctx, data, cx, 502 + shift, 150);
     ctx.fillStyle = theme.box; roundRect(ctx, 30, 904 + shift, W - 60, 196, 22); ctx.fill();
@@ -455,18 +467,17 @@
   function insideLeft(ctx, data, img, theme) {
     panelFrame(ctx, theme);
     const cx = PANEL.w / 2;
-    text(ctx, "Buon Natale,", cx, 92, 24, theme.ink, 800);
-    fitText(ctx, `${data.child || "…"}!`, cx, 126, 30, theme.accent, 800, PANEL.w - 60);
-    const name = data.companion === "explorer" ? "un piccolo esploratore dello spazio" : "un unicorno magico";
-    const body = data.message || `Dentro questo biglietto c'è LeggiAmo: un gioco per imparare a leggere insieme, una sillaba alla volta, con ${name}.`;
-    // A fixed area of six lines, centred: a short or a long message never pushes the drawing.
-    const message = fitLines(ctx, body, PANEL.w - 70, 13, 9.5, 500, 6);
-    const lineHeight = message.size * 1.36, area = 6 * 13 * 1.36;
-    const top = 156 + (area - message.lines.length * lineHeight) / 2;
-    message.lines.forEach((line, i) => text(ctx, line, cx, top + i * lineHeight, message.size, theme.ink, 500));
-    image(ctx, img.inside, cx, 262, 82);
-    text(ctx, "Con tanto affetto,", cx, 358, 13, theme.soft, 600);
-    fitText(ctx, data.giver || "…", cx, 382, 19, theme.warm, 800, PANEL.w - 60);
+    text(ctx, "Buon Natale,", cx, 72, 22, theme.ink, 800);
+    fitText(ctx, `${data.child || "…"}!`, cx, 102, 28, theme.accent, 800, PANEL.w - 60);
+    // The message: a fixed area of three lines, centred, so it never pushes what is below.
+    const message = fitLines(ctx, data.message || "Un regalo per leggere insieme!", PANEL.w - 64, 13, 9.5, 700, 3);
+    const lineHeight = message.size * 1.32;
+    const top = 116 + (54 - message.lines.length * lineHeight) / 2 + message.size * 0.95;
+    message.lines.forEach((line, i) => text(ctx, line, cx, top + i * lineHeight, message.size, theme.warm, 700));
+    about(ctx, data, 26, 178, PANEL.w - 52, 98, 9.4);
+    image(ctx, img.inside, cx, 282, 64);
+    text(ctx, "Con tanto affetto,", cx, 364, 12, theme.soft, 600);
+    fitText(ctx, data.giver || "…", cx, 386, 19, theme.warm, 800, PANEL.w - 60);
   }
 
   function insideRight(ctx, data, img, theme) {
