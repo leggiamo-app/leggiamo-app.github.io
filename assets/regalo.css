@@ -37,6 +37,13 @@
 .platform-choice label.soon small { font-weight: 600; font-size: 13px; }
 .platform-choice label:has(input:focus-visible) { outline: 3px solid var(--purple); outline-offset: 3px; }
 
+.info-button { display: inline-grid; place-items: center; width: 22px; height: 22px; margin-left: 6px; padding: 0; border: 2px solid var(--purple); border-radius: 50%; background: #fff; color: var(--purple); font: 800 13px/1 Georgia, serif; font-style: italic; cursor: pointer; vertical-align: 2px; }
+.info-button[aria-expanded="true"] { background: var(--purple); color: #fff; }
+.info-box { margin: 0 0 12px; padding: 12px 14px; border-radius: 14px; background: #f3ecff; border: 1px solid #e2d6f7; }
+.info-box p { font-size: 14px; margin: 0 0 6px; color: var(--ink); }
+.info-box p:last-child { margin-bottom: 0; }
+.info-box a { color: var(--purple); font-weight: 800; }
+
 .gift-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
 .gift-field:last-child { margin-bottom: 0; }
 .gift-field span { font-weight: 800; font-size: 15px; }

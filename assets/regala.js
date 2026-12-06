@@ -105,6 +105,12 @@
   });
   document.querySelectorAll('input[name="companion"]').forEach((r) => r.addEventListener("change", refresh));
   document.querySelectorAll('input[name="platform"]').forEach((r) => r.addEventListener("change", () => { showPlatform(); refresh(); }));
+  document.querySelectorAll(".info-button").forEach((button) => button.addEventListener("click", () => {
+    const box = document.getElementById(button.getAttribute("aria-controls"));
+    const open = button.getAttribute("aria-expanded") !== "true";
+    button.setAttribute("aria-expanded", String(open));
+    box.hidden = !open;
+  }));
   showPlatform();
   refresh();
 })();

@@ -19,9 +19,9 @@
   <link rel="icon" type="image/png" href="../assets/favicon.png">
   <link rel="apple-touch-icon" href="../assets/app-icon.png">
   <link rel="stylesheet" href="../styles.css?v=8">
-  <link rel="stylesheet" href="../assets/regalo.css?v=4">
+  <link rel="stylesheet" href="../assets/regalo.css?v=5">
   <script src="../assets/regalo-card.js?v=5" defer></script>
-  <script src="../assets/regala.js?v=2" defer></script>
+  <script src="../assets/regala.js?v=3" defer></script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3c0274c1bb6d4836b54bc27b22f14071"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
 <body>
@@ -64,7 +64,13 @@
 
         <section class="gift-step" aria-labelledby="s1">
           <h2 id="s1"><span class="n">2</span> Comprate una carta regalo <span data-ios>App Store</span><span data-android hidden>Google Play</span></h2>
-          <p>Da almeno <strong>10 €</strong>: lo sblocco di LeggiAmo costa 9,99 €.</p>
+          <p>Da almeno <strong>10 €</strong>: lo sblocco di LeggiAmo costa 9,99 €<button class="info-button" type="button" aria-expanded="false" aria-controls="price-info" aria-label="Informazioni sul prezzo">i</button>.</p>
+          <div class="info-box" id="price-info" hidden>
+            <p><strong>9,99 € è il prezzo in Italia.</strong> In altri paesi l’App Store può chiedere un prezzo diverso, nella moneta locale.</p>
+            <p>Il prezzo aggiornato del vostro paese è nella pagina di LeggiAmo sull’App Store, alla voce «Acquisti in-app».</p>
+            <p><a href="https://apps.apple.com/app/id6830584723" rel="noopener" target="_blank">Vedi il prezzo nel tuo paese <span aria-hidden="true">↗</span></a></p>
+            <p class="hint">Ricordate: la carta regalo funziona solo nel paese in cui è stata comprata.</p>
+          </div>
           <div data-ios>
             <p>Su apple.com sceglietela «via email» e mandatela a voi stessi: il codice arriva in pochi minuti. Va bene anche una carta comprata in negozio.</p>
             <p><a class="gift-button secondary" href="https://www.apple.com/it/shop/gift-cards" rel="noopener" target="_blank">Compra su apple.com <span aria-hidden="true">↗</span></a></p>
