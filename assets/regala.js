@@ -26,13 +26,12 @@
     if (platform() === "ios") {
       if (code.length < 16) return "Di solito i codici App Store hanno 16 caratteri: controllate di averlo copiato tutto. Il biglietto si crea comunque.";
       if (code.length > 16) return "Di solito i codici App Store hanno 16 caratteri: controllate di averlo copiato bene. Il biglietto si crea comunque.";
-      if (!code.startsWith("X")) return "Di solito i codici App Store cominciano con X: controllate di averlo copiato bene. Il biglietto si crea comunque.";
-    } else if (code.length < 16) return "Di solito i codici Google Play hanno almeno 16 caratteri: controllate di averlo copiato tutto. Il biglietto si crea comunque.";
+    } else if (code.length < 16) return "Di solito i codici Google Play hanno 16 caratteri, ma quelli arrivati per email possono essere diversi: controllate di averlo copiato tutto. Il biglietto si crea comunque.";
     return "";
   }
   function codeHint() {
     return platform() === "ios"
-      ? "16 caratteri, comincia con X. Se lo lasciate vuoto, sul biglietto resta uno spazio per scriverlo a mano."
+      ? "Il codice di 16 caratteri, sul retro della carta o nell’email. Se lo lasciate vuoto, sul biglietto resta uno spazio per scriverlo a mano."
       : "Il codice sul retro della carta o nell’email. Se lo lasciate vuoto, sul biglietto resta uno spazio per scriverlo a mano.";
   }
   function showPlatform() {
