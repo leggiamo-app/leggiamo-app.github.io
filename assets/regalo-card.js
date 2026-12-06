@@ -333,7 +333,12 @@
     fitText(ctx, platformOf(data).card, cx, y, q * 0.075, BOX_SOFT, 600, q * 1.5);
     y += q * 0.15;
     if (data.code) {
-      ctx.font = `700 ${q * 0.11}px ui-monospace, "SF Mono", Menlo, monospace`; ctx.fillStyle = BOX_INK; ctx.textAlign = "center";
+      // Longer codes than usual shrink to stay inside the box.
+      let codeSize = q * 0.11;
+      const mono = (size) => `700 ${size}px ui-monospace, "SF Mono", Menlo, monospace`;
+      ctx.font = mono(codeSize);
+      while (codeSize > q * 0.05 && ctx.measureText(formatCode(data.code)).width > q * 1.65) { codeSize -= 0.5; ctx.font = mono(codeSize); }
+      ctx.fillStyle = BOX_INK; ctx.textAlign = "center";
       ctx.fillText(formatCode(data.code), cx, y);
     } else {
       ctx.strokeStyle = BOX_SOFT; ctx.lineWidth = 1; ctx.setLineDash([3, 3]);

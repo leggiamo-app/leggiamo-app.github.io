@@ -88,7 +88,7 @@
         },
       };
       const $ = (id) => document.getElementById(id);
-      const clean = (v) => v.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 20);
+      const clean = (v) => v.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 32);
       const pretty = (c) => c.match(/.{1,4}/g).join(" ");
       let platform = null, code = "";
 
@@ -106,7 +106,7 @@
         document.querySelectorAll("[data-ios]").forEach((el) => { el.hidden = platform === "android"; });
         document.querySelectorAll("[data-android]").forEach((el) => { el.hidden = platform !== "android"; });
         $("by-hand").textContent = store.byHand;
-        if (code.length >= 8) {
+        if (code.length >= 4) {
           $("code-box").textContent = pretty(code);
           $("redeem").textContent = store.button;
           $("redeem").href = store.redeem(code);
@@ -124,7 +124,7 @@
       });
       document.querySelectorAll('input[name="platform"]').forEach((r) => r.addEventListener("change", () => { platform = r.value; render(); }));
       $("code").addEventListener("input", (e) => { const c = clean(e.target.value); e.target.value = c ? pretty(c) : ""; });
-      $("use-code").addEventListener("click", () => { const c = clean($("code").value); if (c.length >= 8) { code = c; render(); } });
+      $("use-code").addEventListener("click", () => { const c = clean($("code").value); if (c.length >= 4) { code = c; render(); } });
       render();
     })();
   </script>

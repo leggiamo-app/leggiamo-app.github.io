@@ -7,7 +7,7 @@
   const preview = $("preview"), note = $("preview-note");
   let view = "digital";
 
-  function cleanCode(value) { return value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 20); }
+  function cleanCode(value) { return value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 32); }
   const platform = () => document.querySelector('input[name="platform"]:checked').value;
 
   function data() {
@@ -24,10 +24,10 @@
   function codeProblem(code) {
     if (!code) return "";
     if (platform() === "ios") {
-      if (code.length < 16) return `Mancano ${16 - code.length} caratteri.`;
-      if (code.length > 16) return "I codici App Store hanno 16 caratteri: controllate di averlo copiato bene.";
-      if (!code.startsWith("X")) return "I codici App Store di solito cominciano con X: controllate di averlo copiato bene.";
-    } else if (code.length < 16) return "I codici Google Play hanno almeno 16 caratteri: controllate di averlo copiato bene.";
+      if (code.length < 16) return "Di solito i codici App Store hanno 16 caratteri: controllate di averlo copiato tutto. Il biglietto si crea comunque.";
+      if (code.length > 16) return "Di solito i codici App Store hanno 16 caratteri: controllate di averlo copiato bene. Il biglietto si crea comunque.";
+      if (!code.startsWith("X")) return "Di solito i codici App Store cominciano con X: controllate di averlo copiato bene. Il biglietto si crea comunque.";
+    } else if (code.length < 16) return "Di solito i codici Google Play hanno almeno 16 caratteri: controllate di averlo copiato tutto. Il biglietto si crea comunque.";
     return "";
   }
   function codeHint() {
