@@ -308,10 +308,14 @@
     ios: {
       card: "Codice della carta regalo App Store", download: "leggiamo.app/ios", device: "Su iPhone o iPad vai su",
       redeem: "App Store › la tua foto in alto › «Riscatta carta regalo o codice» › scrivi il codice", prefix: "i",
+      account: "Usa lo stesso account Apple con cui scarichi LeggiAmo.",
+      unlock: "Tocca «Sblocca LeggiAmo»: il credito della carta paga lo sblocco.",
     },
     android: {
       card: "Codice della carta regalo Google Play", download: "leggiamo.app/android", device: "Sul telefono Android vai su",
       redeem: "Play Store › la tua foto in alto › «Pagamenti e abbonamenti» › «Riscatta codice» › scrivi il codice", prefix: "a",
+      account: "Usa lo stesso account Google con cui scarichi LeggiAmo.",
+      unlock: "Tocca «Sblocca LeggiAmo» e controlla che il pagamento sia «Saldo Google Play».",
     },
   };
   const platformOf = (data) => PLATFORMS[data.platform] || PLATFORMS.ios;
@@ -383,10 +387,13 @@
     step(2, "Riscatta la carta regalo", (lx) => {
       y += s * 1.45;
       y = paragraph(ctx, p.redeem, lx, y, s, BOX_INK, 500, width - (lx - x), s * 1.35, "left");
+      // The credit belongs to the account that redeems it: say so, or the unlock asks for a card.
+      y += s * 1.4;
+      y = paragraph(ctx, p.account, lx, y, s, BOX_ACCENT, 700, width - (lx - x), s * 1.35, "left");
     });
     step(3, "Apri LeggiAmo e sbloccalo", (lx) => {
       y += s * 1.45;
-      y = paragraph(ctx, "Tocca «Sblocca LeggiAmo»: il credito della carta paga lo sblocco.", lx, y, s, BOX_INK, 500, width - (lx - x), s * 1.35, "left");
+      y = paragraph(ctx, p.unlock, lx, y, s, BOX_INK, 500, width - (lx - x), s * 1.35, "left");
     });
     return y + s * 0.8;
   }
@@ -415,7 +422,7 @@
 
   // MARK: Digital: one tall image (420 × 1120 units)
 
-  const DIGITAL = { w: 420, h: 1300 };
+  const DIGITAL = { w: 420, h: 1336 };
 
   async function drawDigital(canvas, data, base) {
     const img = await assets(base, data.companion), theme = THEMES[data.companion];
@@ -441,9 +448,9 @@
     const shift = 150;
     ctx.fillStyle = theme.box; roundRect(ctx, 60, 482 + shift, W - 120, 412, 26); ctx.fill();
     opening(ctx, data, cx, 502 + shift, 150);
-    ctx.fillStyle = theme.box; roundRect(ctx, 30, 904 + shift, W - 60, 196, 22); ctx.fill();
+    ctx.fillStyle = theme.box; roundRect(ctx, 30, 904 + shift, W - 60, 232, 22); ctx.fill();
     manual(ctx, data, 48, 908 + shift, W - 96, 11.5);
-    wordmark(ctx, img.icon, cx, 1132 + shift, 15, theme.ink);
+    wordmark(ctx, img.icon, cx, 1168 + shift, 15, theme.ink);
   }
 
   // MARK: Print: A4, folded twice into an A6 card (units: PDF points)
@@ -500,7 +507,7 @@
     wordmark(ctx, img.icon, cx, 64, 15, theme.ink);
     text(ctx, "Imparare a leggere insieme,", cx, 92, 11.5, theme.soft, 500);
     text(ctx, "una sillaba alla volta", cx, 107, 11.5, theme.soft, 500);
-    ctx.fillStyle = theme.box; roundRect(ctx, 30, 124, PANEL.w - 60, 190, 14); ctx.fill();
+    ctx.fillStyle = theme.box; roundRect(ctx, 30, 124, PANEL.w - 60, 226, 14); ctx.fill();
     manual(ctx, data, 42, 126, PANEL.w - 84, 9.4);
     text(ctx, "leggiamo.app", cx, PANEL.h - 36, 11, theme.accent, 800);
   }

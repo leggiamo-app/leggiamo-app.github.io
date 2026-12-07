@@ -11,7 +11,7 @@
   <link rel="icon" type="image/png" href="../assets/favicon.png">
   <link rel="apple-touch-icon" href="../assets/app-icon.png">
   <link rel="stylesheet" href="../styles.css?v=8">
-  <link rel="stylesheet" href="../assets/regalo.css?v=3">
+  <link rel="stylesheet" href="../assets/regalo.css?v=7">
 </head>
 <body>
   <header class="site-header wrap">
@@ -54,6 +54,7 @@
           </label>
           <button class="gift-button" id="use-code" type="button">Continua</button>
         </div>
+        <p class="account-note" id="account-note"></p>
         <p class="hint" id="by-hand" style="margin-top:12px"></p>
       </section>
 
@@ -65,7 +66,7 @@
 
       <section class="gift-step" aria-labelledby="r3">
         <h2 id="r3"><span class="n">3</span> Apri LeggiAmo e sbloccalo</h2>
-        <p>Nel menu iniziale tocca <strong>«Sblocca LeggiAmo»</strong> e conferma: il credito della carta regalo paga lo sblocco, per sempre.</p>
+        <p id="unlock-text">Nel menu iniziale tocca <strong>«Sblocca LeggiAmo»</strong> e conferma: il credito della carta regalo paga lo sblocco, per sempre.</p>
       </section>
     </div>
   </main>
@@ -79,12 +80,16 @@
           button: "Copia il codice e apri l’App Store",
           paste: "Nell’App Store tocca «Inserisci il codice manualmente» e incolla il codice, se non è già scritto.",
           byHand: "Oppure a mano: App Store › la tua foto in alto › «Riscatta carta regalo o codice».",
+          account: "Usa lo stesso account Apple con cui scarichi LeggiAmo: il credito vale solo per chi lo riscatta.",
+          unlock: "Nel menu iniziale tocca <strong>«Sblocca LeggiAmo»</strong> e conferma: il credito della carta regalo paga lo sblocco, per sempre.",
         },
         android: {
           redeem: (c) => "https://play.google.com/redeem?code=" + encodeURIComponent(c),
           button: "Copia il codice e apri Google Play",
           paste: "In Google Play incolla il codice, se non è già scritto, e tocca «Riscatta».",
           byHand: "Oppure a mano: Play Store › la tua foto in alto › «Pagamenti e abbonamenti» › «Riscatta codice».",
+          account: "Usa lo stesso account Google con cui scarichi LeggiAmo: il credito vale solo per chi lo riscatta.",
+          unlock: "Nel menu iniziale tocca <strong>«Sblocca LeggiAmo»</strong> e controlla che il pagamento sia <strong>«Saldo Google Play»</strong>, poi conferma: lo sblocco è per sempre.",
         },
       };
       const $ = (id) => document.getElementById(id);
@@ -106,6 +111,8 @@
         document.querySelectorAll("[data-ios]").forEach((el) => { el.hidden = platform === "android"; });
         document.querySelectorAll("[data-android]").forEach((el) => { el.hidden = platform !== "android"; });
         $("by-hand").textContent = store.byHand;
+        $("account-note").textContent = store.account;
+        $("unlock-text").innerHTML = store.unlock;
         if (code.length >= 4) {
           $("code-box").textContent = pretty(code);
           $("redeem").textContent = store.button;
