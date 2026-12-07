@@ -66,6 +66,21 @@
     setTimeout(() => URL.revokeObjectURL(url), 4000);
   }
 
+  // Counts a finished card, and nothing else: a tiny empty page is loaded out of sight, and the site's
+  // visit counter sees it as one visit. Name, message and code never leave this page. Once per kind per visit.
+  const counted = {};
+  function countCard(kind) {
+    const key = data().code ? kind : "senza-codice";
+    if (counted[key]) return;
+    counted[key] = true;
+    const frame = document.createElement("iframe");
+    frame.src = `creato/${key}/`;
+    frame.hidden = true;
+    frame.setAttribute("aria-hidden", "true");
+    frame.tabIndex = -1;
+    document.body.appendChild(frame);
+  }
+
   $("share").addEventListener("click", async () => {
     const canvas = document.createElement("canvas");
     canvas.width = 1080;
@@ -73,9 +88,10 @@
     const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
     const file = new File([blob], fileName("png"), { type: "image/png" });
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      try { await navigator.share({ files: [file], title: "Un regalo per te!" }); return; } catch (e) { if (e.name === "AbortError") return; }
+      try { await navigator.share({ files: [file], title: "Un regalo per te!" }); countCard("telefono"); return; } catch (e) { if (e.name === "AbortError") return; }
     }
     download(blob, file.name);
+    countCard("telefono");
   });
 
   $("print").addEventListener("click", async () => {
@@ -83,6 +99,7 @@
     canvas.width = Math.round(gift.A4.w / 72 * 250); // 250 dpi
     await gift.drawPrint(canvas, data(), base);
     download(gift.pdfFromCanvas(canvas, gift.A4.w, gift.A4.h), fileName("pdf"));
+    countCard("stampa");
   });
 
   document.querySelectorAll(".tabs button").forEach((button) => button.addEventListener("click", () => {
