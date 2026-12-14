@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fcf9f2">
-  <meta name="description" content="Regala LeggiAmo questo Natale: un biglietto con il compagno di gioco preferito, da stampare o da mandare sul telefono, con una carta regalo App Store per sbloccare l'app.">
+  <meta name="description" content="Regala LeggiAmo questo Natale: un biglietto con il compagno di gioco preferito, da stampare o da mandare sul telefono, con una carta regalo App Store o Google Play per sbloccare l'app.">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="https://leggiamo.app/regala/">
   <meta property="og:title" content="Regala LeggiAmo questo Natale!">
@@ -20,8 +20,8 @@
   <link rel="apple-touch-icon" href="../assets/app-icon.png">
   <link rel="stylesheet" href="../styles.css?v=8">
   <link rel="stylesheet" href="../assets/regalo.css?v=5">
-  <script src="../assets/regalo-card.js?v=7" defer></script>
-  <script src="../assets/regala.js?v=6" defer></script>
+  <script src="../assets/regalo-card.js?v=8" defer></script>
+  <script src="../assets/regala.js?v=7" defer></script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3c0274c1bb6d4836b54bc27b22f14071"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
 <body>
@@ -47,7 +47,7 @@
       <img src="../assets/gift.svg" alt="">
       <div>
         <h1>Regala LeggiAmo<br>questo Natale!</h1>
-        <p>Un biglietto con il compagno di gioco che preferite, da stampare o da mandare sul telefono. Dentro c’è una carta regalo App Store che sblocca LeggiAmo per sempre.</p>
+        <p>Un biglietto con il compagno di gioco che preferite, da stampare o da mandare sul telefono. Dentro c’è una carta regalo App Store o Google Play che sblocca LeggiAmo per sempre.</p>
       </div>
     </div>
 
@@ -57,7 +57,7 @@
           <h2 id="s0"><span class="n">1</span> Che telefono ha chi riceve il regalo?</h2>
           <div class="platform-choice" role="radiogroup" aria-labelledby="s0">
             <label><input type="radio" name="platform" value="ios" checked><span>iPhone o iPad</span></label>
-            <label class="soon"><input type="radio" name="platform" value="android" disabled><span>Android <small>(a breve)</small></span></label>
+            <label><input type="radio" name="platform" value="android"><span>Android</span></label>
           </div>
           <p class="hint">Il biglietto avrà solo le istruzioni per quel telefono. Se non lo sapete, chiedete a mamma o papà.</p>
         </section>
@@ -66,9 +66,10 @@
           <h2 id="s1"><span class="n">2</span> <span>Comprate una carta regalo <span data-ios>App Store</span><span data-android hidden>Google Play</span></span></h2>
           <p>Da almeno <strong>10 €</strong>: lo sblocco di LeggiAmo costa 9,99 €<button class="info-button" type="button" aria-expanded="false" aria-controls="price-info" aria-label="Informazioni sul prezzo">i</button>.</p>
           <div class="info-box" id="price-info" hidden>
-            <p><strong>9,99 € è il prezzo in Italia.</strong> In altri paesi l’App Store può chiedere un prezzo diverso, nella moneta locale.</p>
-            <p>Il prezzo aggiornato del vostro paese è nella pagina di LeggiAmo sull’App Store, alla voce «Acquisti in-app».</p>
-            <p><a href="https://apps.apple.com/app/id6830584723" rel="noopener" target="_blank">Vedi il prezzo nel tuo paese <span aria-hidden="true">↗</span></a></p>
+            <p><strong>9,99 € è il prezzo in Italia.</strong> In altri paesi il prezzo può essere diverso, nella moneta locale.</p>
+            <p data-ios>Il prezzo aggiornato del vostro paese è nella pagina di LeggiAmo sull’App Store, alla voce «Acquisti in-app».</p>
+            <p data-android hidden>Il prezzo aggiornato del vostro paese si vede nell’app, prima di confermare lo sblocco.</p>
+            <p data-ios><a href="https://apps.apple.com/app/id6830584723" rel="noopener" target="_blank">Vedi il prezzo nel tuo paese <span aria-hidden="true">↗</span></a></p>
             <p class="hint">Ricordate: la carta regalo funziona solo nel paese in cui è stata comprata.</p>
           </div>
           <div data-ios>
@@ -76,7 +77,8 @@
             <p><a class="gift-button secondary" href="https://www.apple.com/it/shop/gift-cards" rel="noopener" target="_blank">Compra su apple.com <span aria-hidden="true">↗</span></a></p>
           </div>
           <div data-android hidden>
-            <p>La trovate online come codice digitale, che arriva via email, oppure in tabaccheria, al supermercato o nei negozi di elettronica.</p>
+            <p>La trovate online, come codice digitale che arriva via email, oppure in negozio. Nella pagina di Google ci sono i rivenditori: sceglietene una per l’Italia.</p>
+            <p><a class="gift-button secondary" href="https://play.google/intl/it_it/giftcards/" rel="noopener" target="_blank">Dove comprarla <span aria-hidden="true">↗</span></a></p>
           </div>
           <p class="hint">La carta va usata in Italia, dove è stata comprata.</p>
         </section>

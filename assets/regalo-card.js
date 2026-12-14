@@ -309,13 +309,13 @@
       card: "Codice della carta regalo App Store", download: "leggiamo.app/ios", device: "Su iPhone o iPad vai su",
       redeem: "App Store › la tua foto in alto › «Riscatta carta regalo o codice» › scrivi il codice", prefix: "i",
       account: "Usa lo stesso account Apple con cui scarichi LeggiAmo.",
-      unlock: "Tocca «Sblocca LeggiAmo»: il credito della carta paga lo sblocco.",
+      unlock: "Alla fine della guida tocca «Sblocca ora», oppure «Prova» nel menu: paga il credito della carta.",
     },
     android: {
       card: "Codice della carta regalo Google Play", download: "leggiamo.app/android", device: "Sul telefono Android vai su",
-      redeem: "Play Store › la tua foto in alto › «Pagamenti e abbonamenti» › «Riscatta codice» › scrivi il codice", prefix: "a",
+      redeem: "Play Store › la tua foto in alto › «Pagamenti e abbonamenti» › «Utilizza codice» › scrivi il codice", prefix: "a",
       account: "Usa lo stesso account Google con cui scarichi LeggiAmo.",
-      unlock: "Tocca «Sblocca LeggiAmo» e controlla che il pagamento sia «Saldo Google Play».",
+      unlock: "Alla fine della guida tocca «Sblocca ora», oppure «Prova» nel menu. Controlla che paghi il saldo di Google Play.",
     },
   };
   const platformOf = (data) => PLATFORMS[data.platform] || PLATFORMS.ios;
@@ -422,7 +422,7 @@
 
   // MARK: Digital: one tall image (420 × 1120 units)
 
-  const DIGITAL = { w: 420, h: 1336 };
+  const DIGITAL = { w: 420, h: 1350 };
 
   async function drawDigital(canvas, data, base) {
     const img = await assets(base, data.companion), theme = THEMES[data.companion];
@@ -448,9 +448,9 @@
     const shift = 150;
     ctx.fillStyle = theme.box; roundRect(ctx, 60, 482 + shift, W - 120, 412, 26); ctx.fill();
     opening(ctx, data, cx, 502 + shift, 150);
-    ctx.fillStyle = theme.box; roundRect(ctx, 30, 904 + shift, W - 60, 232, 22); ctx.fill();
+    ctx.fillStyle = theme.box; roundRect(ctx, 30, 904 + shift, W - 60, 246, 22); ctx.fill();
     manual(ctx, data, 48, 908 + shift, W - 96, 11.5);
-    wordmark(ctx, img.icon, cx, 1168 + shift, 15, theme.ink);
+    wordmark(ctx, img.icon, cx, 1182 + shift, 15, theme.ink);
   }
 
   // MARK: Print: A4, folded twice into an A6 card (units: PDF points)
