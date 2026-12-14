@@ -18,7 +18,10 @@
        a computer stays here with a QR. leggiamo.app/scarica/?da=reel5 tags both stores with «reel5». -->
   <script>
     (function () {
-      var from = (new URLSearchParams(location.search).get("da") || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 30) || "scarica";
+      var from = (new URLSearchParams(location.search).get("da") || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 30);
+      var tagged = Boolean(from);
+      // Without ?da= the visit counts as Instagram: that is where this address is shared.
+      from = from || "instagram";
       var ua = navigator.userAgent;
       // iPadOS says it is a Mac: a Mac with a touch screen is an iPad.
       var ios = /iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
@@ -27,7 +30,7 @@
         android: "https://play.google.com/store/apps/details?id=app.leggiamo&referrer=" + encodeURIComponent("utm_source=" + from + "&utm_medium=scarica")
       };
       var platform = ios ? "ios" : (/android/i.test(ua) ? "android" : "computer");
-      window.leggiamoDownload = { from: from, platform: platform, stores: stores };
+      window.leggiamoDownload = { from: from, tagged: tagged, platform: platform, stores: stores };
       document.documentElement.dataset.platform = platform;
       if (stores[platform]) location.replace(stores[platform]);
     })();
@@ -61,8 +64,8 @@
     <h1>Scarica LeggiAmo</h1>
     <p>Il gioco per imparare a leggere in italiano, una sillaba alla volta. Gratis per 7 giorni.</p>
     <div class="store-badges">
-      <a class="store-badge" id="to-ios" href="https://apps.apple.com/app/apple-store/id6830584723?pt=129738862&amp;ct=scarica&amp;mt=8" rel="noopener"><img src="../assets/app-store-it.svg" width="180" height="60" alt="Scarica su App Store"></a>
-      <a class="store-badge" id="to-android" href="https://play.google.com/store/apps/details?id=app.leggiamo&amp;referrer=utm_source%3Dscarica%26utm_medium%3Dscarica" rel="noopener"><img src="../assets/android-it.svg" width="180" height="60" alt="Scarica da Google Play per Android"></a>
+      <a class="store-badge" id="to-ios" href="https://apps.apple.com/app/apple-store/id6830584723?pt=129738862&amp;ct=instagram&amp;mt=8" rel="noopener"><img src="../assets/app-store-it.svg" width="180" height="60" alt="Scarica su App Store"></a>
+      <a class="store-badge" id="to-android" href="https://play.google.com/store/apps/details?id=app.leggiamo&amp;referrer=utm_source%3Dinstagram%26utm_medium%3Dscarica" rel="noopener"><img src="../assets/android-it.svg" width="180" height="60" alt="Scarica da Google Play per Android"></a>
     </div>
     <p class="store-status">Per iPhone, iPad e Android</p>
     <div class="qr">
@@ -82,7 +85,7 @@
       document.getElementById("to-ios").href = d.stores.ios;
       document.getElementById("to-android").href = d.stores.android;
       if (d.platform !== "computer") return;
-      var modules = window.LeggiAmoGift.qrEncode("https://leggiamo.app/scarica/?da=" + (d.from === "scarica" ? "qr" : d.from));
+      var modules = window.LeggiAmoGift.qrEncode("https://leggiamo.app/scarica/?da=" + (d.tagged ? d.from : "qr"));
       var ctx = document.getElementById("qr").getContext("2d"), cells = modules.length + 8, size = 400 / cells;
       ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, 400, 400); ctx.fillStyle = "#000";
       modules.forEach(function (row, y) { row.forEach(function (dark, x) {
