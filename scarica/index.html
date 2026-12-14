@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcf9f2">
+  <meta name="description" content="Scarica LeggiAmo per iPhone, iPad e Android: il gioco per imparare a leggere in italiano, una sillaba alla volta. Gratis per 7 giorni.">
+  <link rel="canonical" href="https://leggiamo.app/scarica/">
+  <meta property="og:title" content="Scarica LeggiAmo">
+  <meta property="og:description" content="Per iPhone, iPad e Android. Gratis per 7 giorni.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:url" content="https://leggiamo.app/scarica/">
+  <meta property="og:image" content="https://leggiamo.app/assets/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Scarica LeggiAmo · iPhone, iPad e Android</title>
+  <!-- One address for every phone: iPhone and iPad go to the App Store, Android to Google Play,
+       a computer stays here with a QR. leggiamo.app/scarica/?da=reel5 tags both stores with «reel5». -->
+  <script>
+    (function () {
+      var from = (new URLSearchParams(location.search).get("da") || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 30) || "scarica";
+      var ua = navigator.userAgent;
+      // iPadOS says it is a Mac: a Mac with a touch screen is an iPad.
+      var ios = /iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+      var stores = {
+        ios: "https://apps.apple.com/app/apple-store/id6830584723?pt=129738862&ct=" + from + "&mt=8",
+        android: "https://play.google.com/store/apps/details?id=app.leggiamo&referrer=" + encodeURIComponent("utm_source=" + from + "&utm_medium=scarica")
+      };
+      var platform = ios ? "ios" : (/android/i.test(ua) ? "android" : "computer");
+      window.leggiamoDownload = { from: from, platform: platform, stores: stores };
+      document.documentElement.dataset.platform = platform;
+      if (stores[platform]) location.replace(stores[platform]);
+    })();
+  </script>
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/app-icon.png">
+  <link rel="stylesheet" href="../styles.css?v=8">
+  <style>
+    .download { max-width: 620px; padding-block: 30px 80px; text-align: center; }
+    .download .app { display: block; margin-inline: auto; width: 112px; height: 112px; border-radius: 26px; }
+    .download h1 { font-size: clamp(34px, 6vw, 52px); line-height: 1.08; letter-spacing: -1.5px; margin: 18px 0 10px; }
+    .download p { color: var(--muted); margin-inline: auto; max-width: 440px; }
+    .download .store-badges { justify-content: center; margin-block: 24px 10px; }
+    .download .qr { display: none; margin: 26px auto 0; padding: 22px; width: fit-content; background: #fff; border: 1px solid var(--line); border-radius: 24px; }
+    .download canvas { display: block; width: 200px; height: 200px; margin: 0 auto 10px; image-rendering: pixelated; }
+    .download .qr p { margin: 0; font-size: 14px; }
+    [data-platform="computer"] .download .qr { display: block; }
+  </style>
+  <script src="../assets/regalo-card.js?v=7" defer></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3c0274c1bb6d4836b54bc27b22f14071"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+  <header class="site-header wrap">
+    <a class="brand" href="../index.html" aria-label="LeggiAmo, pagina iniziale">
+      <span class="brand-icons" aria-hidden="true"><img src="../assets/app-icon.png" width="42" height="42" alt=""></span>
+      <span>LeggiAmo<span class="brand-dot">.</span></span>
+    </a>
+  </header>
+  <main class="download wrap" id="contenuto">
+    <img class="app" src="../assets/app-icon.png" width="112" height="112" alt="">
+    <h1>Scarica LeggiAmo</h1>
+    <p>Il gioco per imparare a leggere in italiano, una sillaba alla volta. Gratis per 7 giorni.</p>
+    <div class="store-badges">
+      <a class="store-badge" id="to-ios" href="https://apps.apple.com/app/apple-store/id6830584723?pt=129738862&amp;ct=scarica&amp;mt=8" rel="noopener"><img src="../assets/app-store-it.svg" width="180" height="60" alt="Scarica su App Store"></a>
+      <a class="store-badge" id="to-android" href="https://play.google.com/store/apps/details?id=app.leggiamo&amp;referrer=utm_source%3Dscarica%26utm_medium%3Dscarica" rel="noopener"><img src="../assets/android-it.svg" width="180" height="60" alt="Scarica da Google Play per Android"></a>
+    </div>
+    <p class="store-status">Per iPhone, iPad e Android</p>
+    <div class="qr">
+      <canvas id="qr" width="400" height="400" role="img" aria-label="Codice QR per scaricare LeggiAmo dal telefono"></canvas>
+      <p>Inquadralo con il telefono o il tablet:<br>si apre lo store giusto.</p>
+    </div>
+  </main>
+  <footer class="site-footer wrap">
+    <a class="brand" href="../index.html"><span>LeggiAmo<span class="brand-dot">.</span></span></a>
+    <p>Piccole lettere, grandi conquiste.</p>
+    <nav aria-label="Informazioni"><a href="../privacy.html">Privacy</a><a href="../supporto.html">Assistenza</a></nav>
+    <small>© 2026 LeggiAmo</small>
+  </footer>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var d = window.leggiamoDownload;
+      document.getElementById("to-ios").href = d.stores.ios;
+      document.getElementById("to-android").href = d.stores.android;
+      if (d.platform !== "computer") return;
+      var modules = window.LeggiAmoGift.qrEncode("https://leggiamo.app/scarica/?da=" + (d.from === "scarica" ? "qr" : d.from));
+      var ctx = document.getElementById("qr").getContext("2d"), cells = modules.length + 8, size = 400 / cells;
+      ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, 400, 400); ctx.fillStyle = "#000";
+      modules.forEach(function (row, y) { row.forEach(function (dark, x) {
+        if (dark) ctx.fillRect(Math.floor((x + 4) * size), Math.floor((y + 4) * size), Math.ceil(size), Math.ceil(size));
+      }); });
+    });
+  </script>
+</body>
+</html>
